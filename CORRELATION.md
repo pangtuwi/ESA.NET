@@ -276,6 +276,42 @@ The pipe's only loss is quasi-steady wall friction, and it has no heat transfer.
 needs a published unsteady-friction or pipe heat-transfer model to cite, not a factor fitted to
 6.8. That is the next decision in this step.
 
+**Checked against Heywood ch. 7 and the thesis's rig (2026-12-07; prototypes, nothing committed).**
+- *What the standard model has.* Heywood §7.6.2 (p. 313) lists the usual 1-D unsteady method:
+  pipes, junctions and plenums, with steady-flow discharge, heat-transfer, friction and bend-loss
+  coefficients taken to hold for unsteady flow (details in his §14.3.4 and Benson). The port has
+  the discharge coefficients and steady friction (Fanning, Blasius 0.0791 Re^-0.25); it has no
+  pipe heat transfer, no bend losses (the `.maf` holds no bends), and an infinite plenum.
+  Chapter 7 gives no damping model beyond these.
+- *The plenum is not it.* The thesis's Appendix E.5 (p. 190) draws the test plenum: a Ø127 mm
+  tube 400 mm long, about 4.7 L, four Ø35 mm runners, a 54 mm throttle body. A prototype plenum
+  (Heywood eq. 7.21: the runner's own flow, the other three cylinders as it shifted 180°, 360° and
+  540°, a 54 mm throttle orifice, the upstream pressure trimmed to keep the plenum's mean at
+  `FPlenumP`) moved 6.8's amplitude from 1.72 to 1.67 to 1.70 times the measured over 2.5 to 10 L:
+  a volume that size is acoustically close to the infinite reservoir. Figure 6.8 is also most
+  likely test 5 of Table 6.1 (390 mm, cylinder 1 isolated and open to the atmosphere; the case
+  engine is named "Nissan Test 5"), which has no plenum at all.
+- *Point A is not at the valve.* The thesis puts point A "as close as possible to the cylinder
+  head", on the runner; the 80 mm port is inside the head. The case samples the valve end (N5).
+  Sampled 80 mm upstream, at 310 of 390 mm, the amplitude is 1.57 times the measured (rms 0.121
+  bar), against 1.72 (0.136) at the valve; 60 % along it is 1.35. Changing N5 is a change to the
+  validation harness, to be agreed before it is made.
+- *The pipe is not under-damped.* With the valve shut the measured oscillation's swings are
+  0.34, 0.34, 0.32 bar; the model's 0.51, 0.45, 0.39, 0.36, and the 2002 model's 0.48, 0.43, 0.38,
+  0.34: both models decay at about the same rate, faster than the engine. The excess is in the
+  excitation: during intake the model's runner sits about 0.1 bar below the measured (0.58 to 0.68
+  against 0.68 to 0.81 bar at 420 to 500°), and its ram peak at closing is 1.53 against 1.29. So
+  added damping is the wrong fix; the valve event drives the runner too hard, in the 2002 model
+  too.
+- *The waves run about 7 % fast.* Between peaks with the valve shut the measured period is 147°,
+  both models' about 137°. For a quarter-wave pipe the model's period is its 390 mm at about
+  341 m/s, the sound speed of its runner gas (gamma 1.356 under B50, air's 287 J/(kg K), 298 K).
+  The engine's is a longer effective pipe or slower gas. Candidates: the open end's length
+  correction, about 10 to 13 mm for a 32 mm bore; fuel vapour in the runner, injected there
+  (Appendix E.1), which lowers the sound speed; and evaporative cooling of the charge (Heywood
+  §7.6.3). The frequency sets the speed the runner tunes at, so this bears directly on the charge
+  error by speed, more than the amplitude does.
+
 ### 5. The dynamometer's correction convention — *done: consistent, no change*
 
 **The standard.** The five-valve sheets' `CorrFact` is Directive 80/1269/EEC's factor for a naturally
@@ -328,6 +364,6 @@ So the correction convention is not where Corrected's excess comes from.
 | 1. Measured channels | Done: T1, T2 |
 | 2. MBT | Done: B90 off in Corrected (A40); A41 fixed on the way |
 | 3. Missing losses | Done: combustion efficiency (B92); crevices and blow-by (B97), about 7 % of torque; friction checked against Heywood Fig. 13-14a, not the cause; the fuel (B95), not the cause either |
-| 4. Charge error | In progress: B93 and B94 fixed (mass at the valves now conserved); waves 1.7 times too strong, damping model needs a source |
+| 4. Charge error | In progress: B93 and B94 fixed (mass at the valves now conserved); waves 1.7 times too strong at the valve, 1.57 at point A; not under-damped but overdriven at the valve event, and about 7 % fast; plenum ruled out |
 | 5. Correction convention | Done: the figures are 80/1269/EEC-corrected and the five-valve cases already run at its reference; no change |
 | 6. Correctness fixes | Done: B66 fixed behind the switch |
