@@ -292,10 +292,10 @@ needs a published unsteady-friction or pipe heat-transfer model to cite, not a f
   likely test 5 of Table 6.1 (390 mm, cylinder 1 isolated and open to the atmosphere; the case
   engine is named "Nissan Test 5"), which has no plenum at all.
 - *Point A is not at the valve.* The thesis puts point A "as close as possible to the cylinder
-  head", on the runner; the 80 mm port is inside the head. The case samples the valve end (N5).
+  head", on the runner; the 80 mm port is inside the head. The case sampled the valve end (N5).
   Sampled 80 mm upstream, at 310 of 390 mm, the amplitude is 1.57 times the measured (rms 0.121
-  bar), against 1.72 (0.136) at the valve; 60 % along it is 1.35. Changing N5 is a change to the
-  validation harness, to be agreed before it is made.
+  bar), against 1.72 (0.136) at the valve; 60 % along it is 1.35. **N5 moved there** (2026-12-08):
+  the series' `station` is `80 mm`.
 - *The pipe is not under-damped.* With the valve shut the measured oscillation's swings are
   0.34, 0.34, 0.32 bar; the model's 0.51, 0.45, 0.39, 0.36, and the 2002 model's 0.48, 0.43, 0.38,
   0.34: both models decay at about the same rate, faster than the engine. The excess is in the

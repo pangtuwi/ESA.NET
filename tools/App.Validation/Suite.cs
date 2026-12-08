@@ -46,7 +46,10 @@ internal sealed record AxisSpec(string? Variable, string Label, double Min, doub
 /// (kg/h: fuel flow x lambda x AFRatio) or <c>work_per_air</c> (brake power over air flow, kJ/kg).
 /// </param>
 /// <param name="Baseline">For <c>torque_delta</c>, the grid subtracted.</param>
-/// <param name="Station">For <c>inlet_pressure</c>, where along the pipe; only <c>valve</c>.</param>
+/// <param name="Station">
+/// For <c>inlet_pressure</c>, where along the pipe: <c>valve</c>, the default, or a distance upstream
+/// of the valve such as <c>80 mm</c>.
+/// </param>
 internal sealed record SeriesSpec(
     string Name,
     string Case,
@@ -57,3 +60,28 @@ internal sealed record SeriesSpec(
     string ThesisModel,
     string? Baseline,
     string? Station);
+
+/// <summary>Reads a series' <c>station</c>: <c>valve</c> or absent, or a distance upstream of the valve.</summary>
+internal static class PressureStation
+{
+    /// <summary>How far upstream of the valve, metres: zero for <c>valve</c>, else the <c>mm</c> given.</summary>
+    public static double Parse(string? station)
+    {
+        if (string.IsNullOrWhiteSpace(station) || station.Trim().Equals("valve", StringComparison.OrdinalIgnoreCase))
+        {
+            return 0;
+        }
+
+        var text = station.Trim();
+
+        if (text.EndsWith("mm", StringComparison.OrdinalIgnoreCase)
+            && double.TryParse(text[..^2].Trim(), System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out var millimetres)
+            && millimetres >= 0)
+        {
+            return millimetres / 1000;
+        }
+
+        throw new FormatException($"Station \"{station}\" is neither \"valve\" nor a distance such as \"80 mm\".");
+    }
+}

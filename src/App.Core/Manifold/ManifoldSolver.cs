@@ -355,7 +355,8 @@ public sealed class ManifoldSolver : IManifoldSource
             InletPressure: _inlet.Pressure.AsMemory(0, _inlet.ActiveCount),
             InletVelocity: _inlet.Velocity.AsMemory(0, _inlet.ActiveCount),
             ExhaustPressure: _exhaust.Pressure.AsMemory(0, _exhaust.ActiveCount),
-            ExhaustVelocity: _exhaust.Velocity.AsMemory(0, _exhaust.ActiveCount)));
+            ExhaustVelocity: _exhaust.Velocity.AsMemory(0, _exhaust.ActiveCount),
+            InletPosition: _inlet.X.AsMemory(0, _inlet.ActiveCount)));
 
         return Report(massIn, massOut, pressureCorrection);
     }

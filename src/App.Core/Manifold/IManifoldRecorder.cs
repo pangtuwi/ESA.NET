@@ -38,6 +38,11 @@ public interface IManifoldRecorder
 /// <param name="InletVelocity">Velocity at every inlet grid point, metres per second.</param>
 /// <param name="ExhaustPressure">Pressure at every exhaust grid point, pascals.</param>
 /// <param name="ExhaustVelocity">Velocity at every exhaust grid point.</param>
+/// <param name="InletPosition">
+/// Distance of every inlet grid point from the plenum end, metres, for a reader that wants the
+/// state at a place rather than at a grid point. Not one of the original's files; empty where
+/// a caller does not supply it.
+/// </param>
 public readonly record struct ManifoldRow(
     double CrankAngle,
     double CylinderPressure,
@@ -48,4 +53,5 @@ public readonly record struct ManifoldRow(
     ReadOnlyMemory<double> InletPressure,
     ReadOnlyMemory<double> InletVelocity,
     ReadOnlyMemory<double> ExhaustPressure,
-    ReadOnlyMemory<double> ExhaustVelocity);
+    ReadOnlyMemory<double> ExhaustVelocity,
+    ReadOnlyMemory<double> InletPosition = default);

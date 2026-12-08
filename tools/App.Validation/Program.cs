@@ -56,7 +56,9 @@ Console.WriteLine($"Figures: {string.Join(", ", figures.Select(f => f.Id))}");
 var grids = figures.SelectMany(f => f.Series)
     .SelectMany(s => s.Baseline is null ? new[] { (s.Case, s.Grid) } : [(s.Case, s.Grid), (s.Case, s.Baseline)])
     .Distinct().ToList();
-var traced = figures.SelectMany(f => f.Series).Where(s => s.Output == "inlet_pressure").Select(s => (s.Case, s.Grid)).ToHashSet();
+var traced = figures.SelectMany(f => f.Series).Where(s => s.Output == "inlet_pressure")
+    .GroupBy(s => (s.Case, s.Grid))
+    .ToDictionary(g => g.Key, g => PressureStation.Parse(g.First().Station));
 
 var clock = Stopwatch.StartNew();
 var runs = new CaseRunner(Path.Combine(validation, "cases"), physics, new SyncLog()).Run(grids, traced);
