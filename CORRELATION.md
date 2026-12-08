@@ -312,6 +312,31 @@ needs a published unsteady-friction or pipe heat-transfer model to cite, not a f
   §7.6.3). The frequency sets the speed the runner tunes at, so this bears directly on the charge
   error by speed, more than the amplitude does.
 
+**The wave speed, checked (2026-12-08; diagnostics, nothing committed).**
+- *The model's runner is a textbook quarter-wave pipe.* Through the closed-valve oscillation its
+  gas averages 342 m/s (about 301 K, gamma 1.358, air's 287 J/(kg K)), and `4L/c` over its 390 mm
+  is 136.7°, against peaks 137° and 136° apart. The 7 % is in the inputs - the effective length or
+  the gas - not the solver. The engine's 147° needs a pipe about 29 mm longer or gas at about
+  318 m/s. The open end's length correction covers 9 to 13 mm of the 29 for this 15.4 mm radius.
+  Fuel vapour would lower the sound speed by about 2 to 3 % if the tract carried mixture; the rig
+  injected into its tracts (Appendix E.1, injector housings), but where along them is not drawn,
+  and the test sheets record no intake air temperature. None of the three can be settled from the
+  sources at hand.
+- *It is not the charge error.* Stretching every validation engine's inlet area table by 7 %, a
+  runner tuned 7 % lower, does not flatten the air-flow errors: T1's air rms goes from 10.6 to
+  11.1 %, its errors moving speed by speed (+5 to +13 % at 2250 rpm, -5 to -15 % at 5500) rather
+  than collapsing, and the eight-valve's from 13.9 and 12.9 to 15.8 and 14.7 %. The eight-valve is
+  12 to 25 % short from 3000 rpm up on both cams, a level, not a mistimed resonance (and its
+  manifold is a stand-in, V2).
+- *The tuning response is too sharp.* The five-valve case settles within three cycles at every
+  speed, so its jagged air flow is the model's, not unconverged cycles. Its trapped air rises
+  smoothly but steeply, 471 to 567 mg from 2750 to 3000 rpm (+20 %), and is flat from 2500 to 2750;
+  the engine's rises about 10 % per 250 rpm over the same range. That is the same signature as
+  Figure 6.8: oscillations that decay no slower than the engine's, but a valve event that drives
+  the runner too hard. **Next**: the valve boundary - the discharge coefficients, which are
+  steady-flow measurements (Heywood p. 313, item 5), and how the cylinder draws on the runner -
+  needs Heywood ch. 6 (§6.3, flow through valves) and ch. 14 (§14.3.4).
+
 ### 5. The dynamometer's correction convention — *done: consistent, no change*
 
 **The standard.** The five-valve sheets' `CorrFact` is Directive 80/1269/EEC's factor for a naturally
@@ -364,6 +389,6 @@ So the correction convention is not where Corrected's excess comes from.
 | 1. Measured channels | Done: T1, T2 |
 | 2. MBT | Done: B90 off in Corrected (A40); A41 fixed on the way |
 | 3. Missing losses | Done: combustion efficiency (B92); crevices and blow-by (B97), about 7 % of torque; friction checked against Heywood Fig. 13-14a, not the cause; the fuel (B95), not the cause either |
-| 4. Charge error | In progress: B93 and B94 fixed (mass at the valves now conserved); waves 1.7 times too strong at the valve, 1.57 at point A; not under-damped but overdriven at the valve event, and about 7 % fast; plenum ruled out |
+| 4. Charge error | In progress: B93 and B94 fixed (mass at the valves now conserved); point A moved to the head flange (N5), waves 1.57 times too strong there; not under-damped but overdriven at the valve event; about 7 % fast, but wave speed is not the charge error; plenum ruled out; next the valve boundary (needs Heywood ch. 6 and 14) |
 | 5. Correction convention | Done: the figures are 80/1269/EEC-corrected and the five-valve cases already run at its reference; no change |
 | 6. Correctness fixes | Done: B66 fixed behind the switch |
